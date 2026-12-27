@@ -1,0 +1,28 @@
+// my-counter — built with Solve - Cradle Studio (CradleScript). One source → EVM + Solana.
+// Compile & deploy in Solve - Cradle Studio (Deploy panel), or: cradle build my-counter.cradle.
+// CradleScript — a minimal counter.
+blueprint Counter {
+    error Underflow;
+
+    store {
+        count: u64 = 0;
+    }
+
+    setup {}
+
+    // ▸ action increment()  —  writes count
+    action increment() {
+        count = checked_add(count, 1);
+    }
+
+    // ▸ action decrement()  —  guards: Underflow; writes count
+    action decrement() {
+        ensure(count > 0, Underflow);
+        count = checked_sub(count, 1);
+    }
+
+    // ▸ action getCount()  —  view (read-only); returns u64
+    read action getCount() -> u64 {
+        give count;
+    }
+}

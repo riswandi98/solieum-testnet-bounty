@@ -1,0 +1,33 @@
+// CradleScript — deliberately VULNERABLE: broken checks-effects-interactions ordering. `withdraw`
+// mutates state and sends value BEFORE the authorization check runs, the ordering mistake behind
+// reentrancy and auth-bypass bugs. USVE flags it (CEI-001, MEDIUM) — blocks at `--fail-on medium`.
+// Secure counterpart: reentrancy.cradle (`no_reentry` + check first, then effect).
+// Verify it:   cradle verify examples/reentrant_vault.cradle
+//   withdraw(): state effect + payout before the guard -> USVE-CEI-001 (checks-effects-interactions)
+
+blueprint ReentrantVault {
+    store {
+        balances: map<address, amount>;
+        owner: address protected = sender;
+    }
+
+    setup {}
+
+// ▸ action deposit() — payable — accepts native value (`paid`); writes balances
+    funded action deposit() {
+        balances[sender] = checked_add(balances[sender], received);
+    }
+
+// VULNERABLE: the effect (balance write) and the interaction (pay) both happen BEFORE the
+// `require` guard — checks must come first. With no `no_reentry`, a reentrant call also sees
+// stale state.
+// ▸ action withdraw(amount: amount) — owner-only; guards: NotOwner; sends native value out; writes balances
+    action withdraw(amount: amount) {
+        balances[sender] = checked_sub(balances[sender], amount);   // effect FIRST
+        dispatch(sender, amount);                                    // interaction
+        ensure(sender == owner, NotOwner);                           // check LAST — wrong order
+    }
+
+// ▸ action balanceOf(who: address) — view (read-only); returns amount
+    read action balanceOf(who: address) -> amount { give balances[who]; }
+}

@@ -1,0 +1,19 @@
+deployer: 0x94d5FAf01ba9FF621C2259b67521b2f551d1B523
+network: Sepolia testnet (chain id 11155111)
+rpc: https://ethereum-sepolia-rpc.publicnode.com
+deployer balance: 0.05 Sepolia ETH
+deploying Counter...
+contract address: 0x512Eeb38Eca7Bc2AA700C507a08FC18d44c35010
+deploy tx: 0x1723c85441a6842f88c4cb73428a19c1220d4b05f2f21843f623dceef17ecd98
+explorer: https://sepolia.etherscan.io/address/0x512Eeb38Eca7Bc2AA700C507a08FC18d44c35010
+deploy confirmed
+increment #1 tx: 0xce8b779ba72b50dfe9f11a23c7a51989ba4a483457e95e78681e9617c0b86d3b
+increment #2 tx: 0x1493b49fdee80e5a11420c490d5b5850394dedbb6827c1e3e9aeacdd53ff3910
+getCount after 2 increments: 2 (expected 2)
+20c490d5b5850394dedbb6827c1e3e9aeacdd53ff3910
+getCount after 2 increments: 2 (expected 2)
+decrement tx: 0xded68beae6532e1a0cc98081fbf076dad2b062dbc355d7e4b8aef3b5257cc5f7
+getCount after decrement: 1 (expected 1)
+deployer balance at end: 0.04998260459334832 Sepolia ETH
+RESULT: PASS
+DONE

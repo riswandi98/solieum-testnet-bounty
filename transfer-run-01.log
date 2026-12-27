@@ -1,0 +1,25 @@
+sender:    CtwabP2dMqoRtVX9bGX1Wk1LB3oaDksYeiWB61g22AZ
+recipient: HGJLtw1zDefuoQ9bjWzntuKieKqrj8jQwM4q5F5VXMSb
+sender balance before:    0.1 SOL
+recipient balance before: 0 SOL
+transfer 1 signature: 4PZ2vAK9LKRM7uuqH3ND9XrSapiAdBwGin7dQ5LBghBMhNgwsR7dxuiikVVhpFp4NfrAt9gawfKbxRKLRkJjbuVE
+explorer: https://explorer.testnet.solieum.com/tx/4PZ2vAK9LKRM7uuqH3ND9XrSapiAdBwGin7dQ5LBghBMhNgwsR7dxuiikVVhpFp4NfrAt9gawfKbxRKLRkJjbuVE
+getSignatureStatuses: {"confirmationStatus":"processed","confirmations":0,"err":null,"slot":1171,"status":{"Ok":null}}
+sender balance after:    0.089995 SOL
+recipient balance after: 0.01 SOL
+recipient delta:         0.01 SOL (expected 0.01)
+failing transfer refused, as expected. Error:
+Simulation failed. 
+Message: Transaction simulation failed: Error processing Instruction 0: custom program error: 0x1. 
+Logs: 
+[
+  "Program 11111111111111111111111111111111 invoke [1]",
+  "Transfer: insufficient lamports 89990000, need 100089995000",
+  "Program 11111111111111111111111111111111 failed: custom program error: 0x1"
+]. 
+Catch the `SendTransactionError` and call `getLogs()` on it for full details.
+logs: Program 11111111111111111111111111111111 invoke [1]
+Transfer: insufficient lamports 89990000, need 100089995000
+Program 11111111111111111111111111111111 failed: custom program error: 0x1
+sender balance at end: 0.089995 SOL
+DONE

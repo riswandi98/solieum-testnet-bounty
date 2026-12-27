@@ -1,0 +1,30 @@
+// my-reentrant_vault — built with Solve - Cradle Studio (CradleScript). One source → EVM + Solana.
+// Compile & deploy in Solve - Cradle Studio (Deploy panel), or: cradle build my-reentrant_vault.cradle.
+// CradleScript — FIXED: checks-effects-interactions ordering in `withdraw`.
+// `withdraw` now runs the authorization check first, then the state effect, then the payout:
+//   1. check: ensure(sender == owner, NotOwner);
+//   2. effect: balances[sender] = checked_sub(balances[sender], amount);
+//   3. interaction: dispatch(sender, amount);
+// It is also guarded with `no_reentry` (see reentrancy.cradle). USVE CEI-001 is cleared.
+// Verify it:  cradle verify examples/reentrant_vault.cradle
+blueprint ReentrantVault {
+    store {
+        balances: map<address, amount>;
+        owner: address protected = sender;
+    }
+    setup {}
+    // ▸ action deposit()  —  payable — accepts native value (`paid`); writes balances
+    funded action deposit() {
+        balances[sender] = checked_add(balances[sender], received);
+    }
+    // FIXED: checks come first — the owner check runs before the balance update and the payout,
+    // and `no_reentry` guards the action, so a reentrant call cannot see stale state.
+    // ▸ action withdraw(amount: amount)  —  owner-only; reentrancy-guarded; guards: NotOwner; sends native value out; writes balances
+    action withdraw(amount: amount) no_reentry {
+        ensure(sender == owner, NotOwner);
+        balances[sender] = checked_sub(balances[sender], amount);
+        dispatch(sender, amount);
+    }
+    // ▸ action balanceOf(who: address)  —  view (read-only); returns amount
+    read action balanceOf(who: address) -> amount { give balances[who]; }
+}
